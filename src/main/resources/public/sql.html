@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SQL-Запити</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container sql-container">
+        <a href="index.html" class="back-btn"><-Назад</a>
+        <h1>SQL-запити</h1>
+        <p class="warning">Увага: Ця сторінка виконує SQL-запити без захисту від SQL Injection</p>
+
+        <div class="sql-section">
+            <h2>Введіть SQL запит:</h2>
+            <form id="sqlForm">
+                <textarea name="sql" id="sqlInput" rows="8" placeholder="Наприклад: SELECT * FROM railway;" required></textarea>
+                <button type="submit" class="submit-btn">Виконати запит</button>
+            </form>
+        </div>
+
+        <div id="resultSection" class="result-section" style="display: none">
+            <h2>Результат виконання:</h2>
+            <div id="resultContent"></div>
+        </div>
+
+        <div class="examples-section">
+            <h2>Приклади CRUD-операцій: </h2>
+            <div class="examples-grid">
+                <div class="example-card">
+                    <h3>Railway (Залізниця)</h3>
+                    <div class="example-queries">
+                        <div class="query-example">
+                            <strong>CREATE: </strong>
+                            <code>INSERT INTO railway(name) VALUES ('Придніпровська залізниця');</code>
+                        </div>
+                        <div class="query-example">
+                            <strong>READ: </strong>
+                            <code>SELECT * FROM railway;</code>
+                        </div>
+                        <div class="query-example">
+                            <strong>UPDATE: </strong>
+                            <code>UPDATE railway SET name = 'Нова назва' WHERE id=1;</code>
+                        </div>
+                        <div class="query-example">
+                            <strong>DELETE: </strong>
+                            <code>DELETE FROM railway WHERE id = 1;</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="example-card">
+                    <h3>City (Місто)</h3>
+                    <div class="example-queries">
+                        <div class="query-example">
+                            <strong>CREATE: </strong>
+                            <code>INSERT INTO city(name, railway_id) VALUES ('Київ', 1);</code>
+                        </div>
+                        <div class="query-example">
+                            <strong>READ: </strong>
+                            <code>SELECT * FROM city;</code>
+                        </div>
+                        <div class="query-example">
+                            <strong>UPDATE: </strong>
+                            <code>UPDATE city SET name = 'Нове місто' WHERE id=1;</code>
+                        </div>
+                        <div class="query-example">
+                            <strong>DELETE: </strong>
+                            <code>DELETE FROM city WHERE id = 1;</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="example-card">
+                    <h3>Station (Станція)</h3>
+                    <div class="example-queries">
+                        <div class="query-example">
+                            <strong>CREATE: </strong>
+                            <code>INSERT INTO station(name, city_id) VALUES ('Київ-Пасажирський', 1);</code>
+                        </div>
+                        <div class="query-example">
+                            <strong>READ: </strong>
+                            <code>SELECT * FROM station;</code>
+                        </div>
+                        <div class="query-example">
+                            <strong>UPDATE: </strong>
+                            <code>UPDATE station SET name = 'Нова станція' WHERE id=1;</code>
+                        </div>
+                        <div class="query-example">
+                            <strong>DELETE: </strong>
+                            <code>DELETE FROM station WHERE id = 1;</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="example-card">
+                    <h3>Trip (Поїздка)</h3>
+                    <div class="example-queries">
+                        <div class="query-example">
+                            <strong>CREATE: </strong>
+                            <code>INSERT INTO trip(departure_station_id, arrival_station_id, departure_datetime, arrival_datetime) VALUES (1, 2, '2025-11-20 10:00:00', '2025-11-20 12:30:00');</code>
+                        </div>
+                        <div class="query-example">
+                            <strong>READ: </strong>
+                            <code>SELECT * FROM trip;</code>
+                        </div>
+                        <div class="query-example">
+                            <strong>UPDATE: </strong>
+                            <code>UPDATE trip SET departure_datetime = '2025-11-20 11:00:00' WHERE id=1;</code>
+                        </div>
+                        <div class="query-example">
+                            <strong>DELETE: </strong>
+                            <code>DELETE FROM trip WHERE id = 1;</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="sql.js"></script>
+</body>
+</html>
